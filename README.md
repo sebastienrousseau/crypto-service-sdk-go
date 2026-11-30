@@ -66,9 +66,6 @@
 go get github.com/sebastienrousseau/crypto-service-sdk-go@v0.0.41
 ```
 
-The module is on proxy.golang.org from v0.0.40; the snippet names the
-version `main` prepares, so until v0.0.41 is tagged use `@latest`.
-
 The module uses the Go standard library only: `go get` adds one line to
 your `go.mod` and nothing to your `go.sum` beyond this module. It needs a
 running crypto-server to talk to; from a checkout of

@@ -12,6 +12,7 @@ import (
 	"io"
 	"math/rand/v2"
 	"net/http"
+	"net/url"
 )
 
 // request is one call as the transport sees it.
@@ -67,7 +68,7 @@ func (c *Client) attempt(ctx context.Context, rq *request, trace string, h handl
 	}
 	resp, err := c.httpClient.Do(req)
 	if err != nil {
-		return outcome{err: newTransportError(rq, ctx, err), noResponse: ctx.Err() == nil}
+		return failedDo(rq, ctx, req, err)
 	}
 	defer drain(resp.Body)
 	ok := isSuccess(resp.StatusCode) || resp.StatusCode == rq.accept
@@ -81,6 +82,19 @@ func (c *Client) attempt(ctx context.Context, rq *request, trace string, h handl
 		return outcome{}
 	}
 	return outcome{err: errRawStatus, status: resp.StatusCode, retryAfter: resp.Header.Get("Retry-After")}
+}
+
+// failedDo turns a failed Do into an outcome. For a refused redirect it
+// names the request URL rather than the server's Location header.
+func failedDo(rq *request, ctx context.Context, req *http.Request, err error) outcome {
+	if errors.Is(err, errRedirect) {
+		return outcome{err: &TransportError{
+			Method: rq.method,
+			Path:   rq.path,
+			Err:    &url.Error{Op: req.Method, URL: req.URL.String(), Err: errRedirect},
+		}}
+	}
+	return outcome{err: newTransportError(rq, ctx, err), noResponse: ctx.Err() == nil}
 }
 
 // errRawStatus marks a non-2xx response Raw has read: an error for the

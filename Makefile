@@ -137,7 +137,8 @@ docs:
 
 # The Docs lint workflow: markdownlint, codespell and REUSE.
 docs-lint:
-	npx --yes markdownlint-cli2@0.23.3 "**/*.md"
+	npm ci --prefix ci/markdownlint
+	ci/markdownlint/node_modules/.bin/markdownlint-cli2 "**/*.md"
 	codespell
 	reuse lint
 

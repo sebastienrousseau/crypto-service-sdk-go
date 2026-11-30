@@ -8,7 +8,11 @@ format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and versions advance in `0.0.1` steps in lockstep with the Crypto
 Service suite.
 
-## [0.0.41] - Unreleased
+## [0.0.41] - 2026-11-30
+
+In lockstep with the Crypto Service suite 0.0.41. CI tests against
+crypto-service at commit `a80399ea43a0f526e23bfb451e679a3ad45586d6`
+(`ci/server.ref`).
 
 ### Added
 
@@ -32,6 +36,19 @@ Service suite.
   build.
 - Every source file states `SPDX-FileCopyrightText` next to its
   licence identifier.
+- The release workflow verifies tags against `KEYS.asc` fetched from
+  `main` and requires the tagged commit to be reachable from `main`
+  (#8).
+- `markdownlint-cli2` in `docs-lint.yml`, the Makefile and pre-commit
+  installs from a committed `npm` lockfile in `ci/markdownlint/`
+  (`0.24.2`, zero `npm audit` advisories), watched by Dependabot (#7).
+- `.devcontainer/devcontainer.json` pins
+  `ghcr.io/devcontainers/features/node` by OCI digest (`v2.1.2`) (#9).
+- `isDecodeFailure` drops its two unreachable `errNoData` and
+  `errNotProblem` checks (#6).
+- CI workflow actions (`actions/setup-go` 7.1.0, `github/codeql-action`
+  4.39.4, `ossf/scorecard-action` 2.6.0) and `mkdocs-material`
+  (`9.8.2`) updated (#11, #12).
 
 ### Fixed
 
@@ -42,6 +59,9 @@ Service suite.
   injected `*http.Client` without a Transport sends through
   `http.DefaultTransport`, which was not checked, so disabled TLS
   verification there got past the refusal.
+- Refused redirects report the request URL in `*TransportError` rather
+  than quoting the server's `Location` header, while keeping
+  `errors.Is(err, errRedirect)` true (#5).
 - The live tests no longer run under gobco, which ran them a third
   time and tripped the server's password-route rate limit in CI.
 

@@ -18,7 +18,7 @@
     "MD050": false
   },
   "ignores": [
-    "node_modules/**",
+    "**/node_modules/**",
     "CHANGELOG.md",
     // Vendored from crypto-service byte for byte; linted there.
     "conformance/**",

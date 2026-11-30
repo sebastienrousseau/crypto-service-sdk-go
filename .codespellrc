@@ -4,5 +4,5 @@
 # vendored kit (linted in core), licence texts, binary and recorded data,
 # lockfiles, and build output.
 [codespell]
-skip = ./.git,./conformance,./LICENSES,./testdata,./bin,./dist,./site,*.gif,./ci/*.txt
+skip = ./.git,./conformance,./LICENSES,./testdata,./bin,./dist,./site,*.gif,./ci/*.txt,*/node_modules,./ci/markdownlint/package-lock.json
 check-hidden = true

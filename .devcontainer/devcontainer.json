@@ -2,13 +2,14 @@
 // SPDX-FileCopyrightText: 2026 Sebastien Rousseau
 //
 // A container that boots to a working `make check`: Go 1.27 (the image,
-// pinned by digest) and Node.js 24 with pnpm 11.9.0, to build the pinned
-// crypto-server that `make regression` runs and to run markdownlint.
+// pinned by digest) and Node.js 24 with pnpm 11.9.0 (the feature, also
+// pinned by digest), to build the pinned crypto-server that `make
+// regression` runs and to run markdownlint.
 {
   "name": "crypto-service-sdk-go",
   "image": "mcr.microsoft.com/devcontainers/go:2-1.27-trixie@sha256:c83c320b68e27dc36903cd5ee07394870c5330dfd77b0897e78c7e1aa00ddfd0",
   "features": {
-    "ghcr.io/devcontainers/features/node:2": { "version": "24", "pnpmVersion": "11.9.0" }
+    "ghcr.io/devcontainers/features/node@sha256:20ac718cc67e7999a9d3fbb8387f1a3a5d53ecbd41fe7c075ebadb8e9b431b17": { "version": "24", "pnpmVersion": "11.9.0" } // v2.1.2
   },
   "postCreateCommand": "make check",
   "customizations": {

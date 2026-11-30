@@ -112,5 +112,5 @@ gives byte-identical files for the same commit on any machine, and
 [docs/REPRODUCING.md](https://github.com/sebastienrousseau/crypto-service-sdk-go/blob/main/docs/REPRODUCING.md) gives the procedure and the
 expected hashes. Keep it so: no time stamps, no random identifiers,
 and every tool at a pinned version. The tag-verification
-step checks the tag against the maintainer's allowed signers in
-`KEYS.asc`.
+step requires the tagged commit to be on `main` and checks the tag
+signature against `KEYS.asc` read from `main`, not from the tagged tree.

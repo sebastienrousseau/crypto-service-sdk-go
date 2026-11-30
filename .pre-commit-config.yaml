@@ -27,7 +27,7 @@ repos:
         types: [go]
       - id: markdownlint
         name: markdownlint-cli2
-        entry: npx --yes markdownlint-cli2@0.23.3
+        entry: sh -c 'test -x ci/markdownlint/node_modules/.bin/markdownlint-cli2 || npm ci --prefix ci/markdownlint >/dev/null; exec ci/markdownlint/node_modules/.bin/markdownlint-cli2 "$@"' --
         language: system
         types: [markdown]
       - id: codespell

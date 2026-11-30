@@ -18,6 +18,14 @@ precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 Sebastien Rousseau"
 SPDX-License-Identifier = "Apache-2.0 OR MIT"
 
+# The markdownlint lockfile in ci/markdownlint/ is generated JSON and
+# cannot carry a comment header.
+[[annotations]]
+path = "ci/markdownlint/package*.json"
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Sebastien Rousseau"
+SPDX-License-Identifier = "Apache-2.0 OR MIT"
+
 # The Developer Certificate of Origin is the Linux Foundation's text,
 # distributed verbatim.
 [[annotations]]

@@ -2,7 +2,7 @@
 # SPDX-FileCopyrightText: 2026 Sebastien Rousseau
 # Go modules (the module itself has no requirements; the entry keeps
 # Dependabot watching should one appear), the CI actions, the hash-pinned
-# Python tool locks in ci/, and the devcontainer image. The crypto-server
+# Python and npm tool locks in ci/, and the devcontainer. The crypto-server
 # pin in ci/server.ref moves with the suite release, by hand.
 version: 2
 updates:
@@ -48,6 +48,21 @@ updates:
       prefix: "build(deps):"
     groups:
       python-tools:
+        patterns:
+          - "*"
+
+  - package-ecosystem: "npm"
+    directory: "/ci/markdownlint"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    labels:
+      - "dependencies"
+      - "automated"
+    commit-message:
+      prefix: "build(deps):"
+    groups:
+      markdownlint:
         patterns:
           - "*"
 

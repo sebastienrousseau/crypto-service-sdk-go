@@ -1,0 +1,12 @@
+{
+  "$comment": "SPDX-License-Identifier: Apache-2.0 OR MIT",
+  "name": "crypto-service-sdk-go-markdownlint",
+  "private": true,
+  "license": "Apache-2.0 OR MIT",
+  "dependencies": {
+    "markdownlint-cli2": "0.24.2"
+  },
+  "overrides": {
+    "katex": "^0.19.1"
+  }
+}

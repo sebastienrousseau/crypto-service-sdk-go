@@ -6,6 +6,7 @@ package cryptoservice
 import (
 	"context"
 	"crypto/tls"
+	"errors"
 	"fmt"
 	"net/http"
 	"net/http/httptest"
@@ -112,8 +113,11 @@ func TestRedirectsAreRefused(t *testing.T) {
 	t.Cleanup(srv.Close)
 	c, _ := NewClient(srv.URL, WithAPIKey("secret-api-key"))
 	_, err := c.Hash(context.Background(), HashParams{})
-	if err == nil || !strings.Contains(err.Error(), "redirects are refused") {
+	if !errors.Is(err, errRedirect) || !strings.Contains(err.Error(), "redirects are refused") {
 		t.Fatalf("err %v", err)
+	}
+	if strings.Contains(err.Error(), target.URL) || !strings.Contains(err.Error(), srv.URL+"/v2/hash") {
+		t.Fatalf("redirect error %q quotes Location instead of request URL", err.Error())
 	}
 }
 

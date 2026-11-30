@@ -98,8 +98,7 @@ func isDecodeFailure(err error) bool {
 	var typ *json.UnmarshalTypeError
 	return errors.As(err, &syntax) || errors.As(err, &typ) ||
 		errors.Is(err, io.EOF) || errors.Is(err, io.ErrUnexpectedEOF) ||
-		errors.Is(err, ErrResponseTooLarge) || errors.Is(err, errTrailingData) ||
-		errors.Is(err, errNoData) || errors.Is(err, errNotProblem)
+		errors.Is(err, ErrResponseTooLarge) || errors.Is(err, errTrailingData)
 }
 
 // envelope is the {"data": ...} wrapper of most v2 responses. Data

@@ -63,7 +63,7 @@
 ### As a Go library
 
 ```sh
-go get github.com/sebastienrousseau/crypto-service-sdk-go@v0.0.41
+go get github.com/sebastienrousseau/crypto-service-sdk-go@v0.0.42
 ```
 
 The module uses the Go standard library only: `go get` adds one line to
@@ -298,7 +298,7 @@ environment, and CI smoke-runs every scenario once.
 - **Tracing.** `WithTraceparent` or `WithAutoTraceparent` sends a W3C
   `traceparent`.
 - **Identifies itself.** Every request carries
-  `User-Agent: crypto-service-sdk-go/0.0.41`.
+  `User-Agent: crypto-service-sdk-go/0.0.42`.
 
 ---
 

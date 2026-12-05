@@ -12,7 +12,8 @@ security fixes; older `0.0.x` versions do not.
 
 | Version | Status | Receives security fixes? |
 | :--- | :--- | :--- |
-| 0.0.41 (2026-11-30) | Current | Yes |
+| 0.0.42 (2026-12-05) | Current | Yes |
+| 0.0.41 (2026-11-30) | Superseded | No |
 | 0.0.40 (the first release, 2026-11-16) | Superseded | No |
 
 ## Reporting a vulnerability

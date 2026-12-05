@@ -8,6 +8,19 @@ format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and versions advance in `0.0.1` steps in lockstep with the Crypto
 Service suite.
 
+## [0.0.42] - 2026-12-05
+
+In lockstep with the Crypto Service suite 0.0.42. CI tests against
+crypto-service at commit `f70ed91754298cc948183ed51825e0f5de62d404`
+(`ci/server.ref`). The OpenAPI contract and the conformance kit are
+unchanged from 0.0.41, so no method or type changes; only
+`Version` (and the User-Agent) moves to 0.0.42.
+
+### Changed
+
+- CI workflow actions updated: `github/codeql-action` (`init`,
+  `analyze`, `upload-sarif`) 4.39.5 (#14).
+
 ## [0.0.41] - 2026-11-30
 
 In lockstep with the Crypto Service suite 0.0.41. CI tests against

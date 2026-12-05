@@ -11,7 +11,7 @@ Service suite.
 ## [0.0.42] - 2026-12-05
 
 In lockstep with the Crypto Service suite 0.0.42. CI tests against
-crypto-service at commit `eaa8100f0afc73fb1475401c59dc3b266a540653`
+crypto-service at commit `f70ed91754298cc948183ed51825e0f5de62d404`
 (`ci/server.ref`). The OpenAPI contract and the conformance kit are
 unchanged from 0.0.41, so no method or type changes; only
 `Version` (and the User-Agent) moves to 0.0.42.

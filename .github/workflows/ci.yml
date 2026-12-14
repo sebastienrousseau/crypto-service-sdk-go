@@ -36,6 +36,7 @@ jobs:
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version: "1.27"
+          check-latest: true
           cache: false
       - run: make versions fmt-check vet staticcheck complexity
 
@@ -53,6 +54,7 @@ jobs:
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version: "1.27"
+          check-latest: true
           cache: false
       - run: make vulncheck
 
@@ -72,6 +74,7 @@ jobs:
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version: ${{ matrix.go }}
+          check-latest: true
           cache: false
       # scripts/coverage.sh fails below 100.0% of statements,
       # scripts/branch-coverage.sh (gobco) below 100% of branches.
@@ -92,6 +95,7 @@ jobs:
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version: "1.27"
+          check-latest: true
           cache: false
       - run: make api-check
 
@@ -127,7 +131,7 @@ jobs:
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         with:
           version: 11.9.0
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "24"
       - name: Build the server
@@ -138,6 +142,7 @@ jobs:
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version: "1.27"
+          check-latest: true
           cache: false
       - name: Regression against the pinned server
         env:

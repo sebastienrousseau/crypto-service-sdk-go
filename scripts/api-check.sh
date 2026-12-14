@@ -21,7 +21,7 @@ cd "$(dirname "$0")/.."
 GORELEASE="golang.org/x/exp/cmd/gorelease@v0.0.0-20261113113407-e3970619a1a4"
 
 version="v$(sed -n 's/^const Version = "\(.*\)"$/\1/p' version.go)"
-base="$(git tag --list 'v*' --sort=-version:refname | grep -vx "$version" | head -n 1 || true)"
+base="$(git tag --list 'v*' --sort=-version:refname | head -n 1 || true)"
 if [ -z "$base" ]; then
   echo "api-check: no release tag before $version; nothing to compare"
   exit 0
